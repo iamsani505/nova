@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fa">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>منوی کافی‌شاپ — Café Nova</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --card: #ffffff;
+      --muted: #8b8b8b;
+      --accent: #c66f2e;
+      --shadow: 0 4px 12px rgba(0,0,0,0.08);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Vazirmatn", sans-serif;
+      background: var(--bg);
+      color: #111;
+      direction: rtl;
+      padding: 1rem;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      align-items: flex-start;
+      margin-bottom: 1.2rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--accent);
+    }
+
+    /* نوار دسته‌بندی اسکرولی */
+    .controls {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      width: 100%;
+      padding-bottom: 0.3rem;
+      scrollbar-width: none;
+    }
+    .controls::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex: 0 0 auto;
+      border: 0;
+      background: transparent;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: rgba(198, 111, 46, 0.12);
+      color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    /* شبکه منو برای موبایل */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      transition: 0.2s;
+    }
+
+    .card:active {
+      transform: scale(0.98);
+    }
+
+    .title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .desc {
+      margin: 0.3rem 0 0.4rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .price {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: left;
+    }
+
+    footer {
+      margin-top: 2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-bottom: 1rem;
+    }
+
+    /* تبلت و دسکتاپ */
+    @media (min-width: 700px) {
+      body { padding: 2rem; }
+      header { flex-direction: row; justify-content: space-between; align-items: center; }
+      .controls { justify-content: flex-end; overflow: visible; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .title { font-size: 1.1rem; }
+      .desc { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">☕ کافه نووا</div>
+      <div class="controls">
+        <button class="chip active" data-filter="all">همه</button>
+        <button class="chip" data-filter="coffee">قهوه</button>
+        <button class="chip" data-filter="cold">نوشیدنی سرد</button>
+        <button class="chip" data-filter="food">خوراکی</button>
+        <button class="chip" data-filter="special">ویژه</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="menu-grid" id="menuGrid">
+        <article class="card" data-category="coffee">
+          <h3 class="title">اسپرسو دوبل</h3>
+          <p class="desc">قوی و خالص، با کرمای طلایی و عطر تند قهوه تازه.</p>
+          <div class="price">۴۵٬۰۰۰ تومان</div>
+        </article>
+
+        <article class="card" data-category="coffee special">
+          <h3 class="title">لاته وانیلی (ویژه)</h3>
+          <p class="desc">نوشیدنی ملایم با شربت وانیل طبیعی و فوم لطیف.</p>
+          <div class="price">۵۶٬۰۰۰ تومان</div>
+        </article>
+
+        <article class="card" data-category="cold">
+          <h3 class="title">فرش لیمو</h3>
+          <p class="desc">لیموی تازه و آب‌میوه طبیعی — خنک و زنده‌کننده.</p>
+          <div class="price">۳۹٬۰۰۰ تومان</div>
+        </article>
+
+        <article class="card" data-category="food">
+          <h3 class="title">کرواسون کره‌ای</h3>
+          <p class="desc">پخته روز با بافت لایه‌ای و طعم کره‌ای.</p>
+          <div class="price">۳۵٬۰۰۰ تومان</div>
+        </article>
+
+        <article class="card" data-category="food special">
+          <h3 class="title">ساندویچ ترکیبی (ویژه)</h3>
+          <p class="desc">نان دست‌ساز با گوشت و سبزیجات تازه و سس مخصوص.</p>
+          <div class="price">۸۲٬۰۰۰ تومان</div>
+        </article>
+
+        <article class="card" data-category="cold">
+          <h3 class="title">آیس موکا</h3>
+          <p class="desc">قهوه سرد با شکلات و شیر، مناسب روزهای گرم.</p>
+          <div class="price">۵۴٬۰۰۰ تومان</div>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      © ۲۰۲۵ کافه نووا — تمامی حقوق محفوظ است
+    </footer>
+  </div>
+
+  <script>
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('.card');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const cat = chip.dataset.filter;
+        cards.forEach(card => {
+          const cats = card.dataset.category.split(' ');
+          card.style.display = (cat === 'all' || cats.includes(cat)) ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
